@@ -42,6 +42,8 @@ class BinaryTree():
         node10.right = node11
         self.___root = node1
 
+
     def n_th_level_traversal(self):
 
         return 1
+

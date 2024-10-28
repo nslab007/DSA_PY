@@ -25,6 +25,7 @@ class Stack(Generic[T]):
         top = self.___head
         self.___head = self.___head.next
         self.count -= 1
+        return top.value
 
     def poll(self):
         if self.is_empty():
@@ -32,16 +33,17 @@ class Stack(Generic[T]):
         top = self.___head
         self.___head = self.___head.next
         self.count -= 1
+        return top.value
 
     def peek(self):
         if self.is_empty():
             raise Exception("Empty stack exception")
         return self.___head.value
 
-    def print(self):
+    def print_(self):
         current = self.___head
         out_text = ""
         while current is not None:
-            out_text += " " + current.value
+            out_text += " " + str(current.value)
             current = current.next
         print(out_text)
