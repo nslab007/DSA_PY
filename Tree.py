@@ -1,4 +1,6 @@
+import sys
 from typing import TypeVar, Generic, Optional
+from MyQueue import MyQueue
 
 # Define a type variable
 T = TypeVar('T')
@@ -11,8 +13,26 @@ class TreeNode(Generic[T]):
         self.right = right
 
 
+"""
+           1
+         /   \
+       2       3
+      / \     / \
+     4   5   6   7
+    /             \
+   8               9
+                    \
+                     10
+                      \
+                       11
+"""
+
+
 class BinaryTree():
-    @staticmethod
+
+    def __init__(self):
+        self.___root: TreeNode[int] = None
+
     def initialize_data(self):
         node1 = TreeNode(1, None, None)
         node2 = TreeNode(2, None, None)
@@ -42,8 +62,44 @@ class BinaryTree():
         node10.right = node11
         self.___root = node1
 
+    def n_th_level_traversal(self) -> None:
+        if self.___root is None:
+            print("Empty tree")
+            return
 
-    def n_th_level_traversal(self):
+        queue = MyQueue[TreeNode]()
+        out_text = ""
+        queue.offer(self.___root)
+        while not queue.is_empty():
+            current = queue.dequeue()
+            out_text += " " + str(current.value)
+            if current.left is not None:
+                queue.offer(current.left)
+            if current.right is not None:
+                queue.offer(current.right)
+        print(" n_th_level_traversal : " + out_text)
 
-        return 1
+    def find_max_from_tree(self, current: TreeNode[int]) -> int:
+        max_ = -sys.maxsize
+        if current is None:
+            return max_
 
+        if current.value > max_:
+            max_ = current.value
+        left = self.find_max_from_tree(current.left)
+        if max_ < left:
+            max_ = left
+        right = self.find_max_from_tree(current.right)
+        if max_ < right:
+            max_ = right
+        return max_
+
+    def run_find_max(self):
+        max_ = self.find_max_from_tree(self.___root)
+        print(" Max recursive : " + str(max_))
+
+
+binaryTree = BinaryTree()
+binaryTree.initialize_data()
+binaryTree.n_th_level_traversal()
+binaryTree.run_find_max()

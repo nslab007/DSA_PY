@@ -11,10 +11,10 @@ class MyQueue(Generic[T]):
         self.___rear: Optional[LinkedListNode[T]] = None
         self.__count: int = 0
 
-    def is_empty(self):
+    def is_empty(self) -> bool:
         return self.__count == 0
 
-    def offer(self, value: T):
+    def offer(self, value: T) -> None:
         new_node = LinkedListNode(value)
         if self.is_empty():
             self.___head = new_node
@@ -24,12 +24,14 @@ class MyQueue(Generic[T]):
             self.___rear = new_node
         self.__count += 1
 
-    def dequeue(self):
+    def dequeue(self) -> T:
         if self.is_empty():
-            raise Exception("Empty queue exception.")
+            return None
         else:
             node_to_return = self.___head
             self.___head = self.___head.next
+            if self.__count == 1:
+                self.___rear = None
             node_to_return.next = None
             self.__count -= 1
             return node_to_return.value
