@@ -1,16 +1,11 @@
 import sys
-from typing import TypeVar, Generic, Optional
+from typing import TypeVar
+
 from MyQueue import MyQueue
+from TreeNode import TreeNode
 
 # Define a type variable
 T = TypeVar('T')
-
-
-class TreeNode(Generic[T]):
-    def __init__(self, value: T, left: Optional["TreeNode"], right: Optional["TreeNode"]):
-        self.value = value
-        self.left = left
-        self.right = right
 
 
 """
