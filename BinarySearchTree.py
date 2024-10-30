@@ -44,18 +44,28 @@ class BinarySearchTree():
 
 
 
-binarySearchTree = BinarySearchTree()
-binarySearchTree.insert(4) 
 
+
+""" 
+In order to use Debug Visualizer, 
+just paste in the parameter input the following command
+    =>      binarySearchTree.describe()     
+"""
+
+binarySearchTree = BinarySearchTree()
+
+
+
+# Root
+binarySearchTree.insert(4) 
+# Lv 1
 binarySearchTree.insert(2)
+binarySearchTree.insert(6)
+
+# Lv2
 binarySearchTree.insert(1)
 binarySearchTree.insert(3)
-
-binarySearchTree.insert(6)
 binarySearchTree.insert(5)
 binarySearchTree.insert(7)
-
-graph = binarySearchTree.describe()
-print(graph)
 
 print('end')
