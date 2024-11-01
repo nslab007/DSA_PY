@@ -1,4 +1,5 @@
-from typing import TypeVar
+import sys
+from typing import Optional, TypeVar
 
 from TreeNode import TreeNode
 
@@ -17,18 +18,22 @@ class BinarySearchTree():
         super().__init__()
         self.___root: TreeNode[int] = None
 
+
     def describe(self):
         if self.___root is None:
             return None
         else:
             graph = self.___root.describe()
             return graph
+        
+
     # public
     def insert(self, value: int) -> None:
         if self.___root is None:
             self.___root = TreeNode[int](value, None, None)
             return
         self.___root = self.__insert(self.___root, value)
+
 
     # private
     def __insert(self, root: TreeNode, value: int) -> TreeNode:
@@ -40,7 +45,34 @@ class BinarySearchTree():
             else:
                 root.right = self.__insert(root.right, value)
 
-        return root    
+        return root
+
+
+    def validate(self) -> bool:
+        return self.___validate(self.___root, -sys.maxsize, sys.maxsize)
+
+
+    def ___validate(self, root: TreeNode, lowLimit: int, highLimit: int) -> bool: 
+        if root is None:
+            return True
+
+        is_current_valid = root.value > lowLimit and root.value < highLimit
+        if is_current_valid == False:
+            return False;
+
+        is_left_valid = self.___validate(root.left, lowLimit, root.value)
+        if is_left_valid == False:
+            return False
+
+        is_right_valid = self.___validate(root.right, root.value, highLimit)
+        if is_right_valid == False:
+            return False
+
+        return True
+    
+    def corruptBst(self):
+        """ Corrup BST : replace node 1 value by 20 """
+        self.___root.left.right.value = 30
 
 
 
@@ -68,4 +100,15 @@ binarySearchTree.insert(3)
 binarySearchTree.insert(5)
 binarySearchTree.insert(7)
 
+
+is_bst_valid = binarySearchTree.validate()
+
+
+binarySearchTree.corruptBst()
+
+
+is_bst_valid = binarySearchTree.validate()
+
+
 print('end')
+
