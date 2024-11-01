@@ -9,12 +9,12 @@
 ]
 """
 
-def init_matrix():
+def init_matrix(xmax: int = 5, ymax: int = 5):
     row = []
     matrix = [];
 
-    for y in range(0, 5):
-        for x in range (0, 5):
+    for y in range(0, ymax):
+        for x in range (0, xmax):
             row.append(x + y * 10 + 2)
         matrix.append(row.copy())
         row.clear()
@@ -45,7 +45,7 @@ def find_position_in_matrix(matrix, searchValue: int) -> str:
     return "not found"
 
 
-matrix = init_matrix()
+matrix = init_matrix(10, 10)
 print_matrix(matrix)
 
 foundPos = find_position_in_matrix(matrix=matrix, searchValue=0)
