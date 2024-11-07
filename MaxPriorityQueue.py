@@ -44,10 +44,47 @@ class MaxPriorityQueue():
         self.___heap[self.___n] = x
         self.___swim(self.___n)
 
+    def deleteMax(self) -> int | None :
+        if len(self.___heap) == 1:
+            return None
+        max = self.___heap[1]
+        self.___swap(1, self.___n)
+        self.___n -= 1
+        self.___sink(1)
+        self.___heap[self.___n + 1] = None
+
+        if (self.___n > 0 and self.___n == (len(self.___heap) - 1 ) // 4):
+            self.___resize(len(self.___heap) // 2)
+
+        return max
+
+
+    def ___swap(self, a_index: int, b_index: int) -> None:
+        temp = self.___heap[a_index]
+        self.___heap[a_index] = self.___heap[b_index]
+        self.___heap[b_index] = temp
+
+
+    """ Top down reheapify """
+    def ___sink(self, start_index: int) -> None:
+        i = start_index
+
+        while i * 2 <= self.___n:
+            child_idx = i * 2
+
+            if child_idx < self.___n and (self.___heap[child_idx] or 0) < (self.___heap[child_idx + 1] or 0):
+                child_idx += 1 ## use the over child as this one one is lesser 
+             
+            if (self.___heap[i] or 0) >= (self.___heap[child_idx] or 0):
+                break
+
+            self.___swap(i, child_idx)
+            i = child_idx
+
 
     """ Bottom up reheapify """
-    def ___swim(self, k: int):
-        while k > 1 and self.___heap[k // 2] < self.___heap[k]:
+    def ___swim(self, k: int) -> None:
+        while k > 1 and ((self.___heap[k // 2] or 0) < self.___heap[k]):
             temp = self.___heap[k]
             self.___heap[k] = self.___heap[k // 2]
             self.___heap[k // 2] = temp
@@ -56,8 +93,9 @@ class MaxPriorityQueue():
     
     def ___resize(self, new_size: int) -> None:
         temp = [None] * (new_size + 1)
-        for i in range(0, len(self.___heap)):
-            temp[i] = self.___heap[i]
+        for i in range(1, len(self.___heap)):
+            if len(temp) > i:
+                temp[i] = self.___heap[i]
 
         self.___heap = temp
 
@@ -73,7 +111,7 @@ class MaxPriorityQueue():
 
 
 
-
+""" insertion => bottom up reheapify"""
 
 max_pq = MaxPriorityQueue(3);
 
@@ -89,3 +127,27 @@ max_pq.insert(4)
 
 print("size = ", str(max_pq.size()))
 max_pq.printMaxHeap()
+
+
+""" deletion => get max => top down reheapify """
+
+max_pq2_deletion = MaxPriorityQueue(3);
+max_pq2_deletion.insert(9)
+max_pq2_deletion.insert(3)
+max_pq2_deletion.insert(6)
+max_pq2_deletion.insert(2)
+max_pq2_deletion.insert(1)
+max_pq2_deletion.insert(5)
+max_pq2_deletion.insert(4)
+
+print("max deleted = ", str(max_pq2_deletion.deleteMax()))
+max_pq2_deletion.printMaxHeap()
+print("max deleted = ", str(max_pq2_deletion.deleteMax()))
+max_pq2_deletion.printMaxHeap()
+print("max deleted = ", str(max_pq2_deletion.deleteMax()))
+max_pq2_deletion.printMaxHeap()
+print("max deleted = ", str(max_pq2_deletion.deleteMax()))
+max_pq2_deletion.printMaxHeap()
+print("max deleted = ", str(max_pq2_deletion.deleteMax()))
+max_pq2_deletion.printMaxHeap()
+
