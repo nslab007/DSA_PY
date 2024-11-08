@@ -1,6 +1,6 @@
 import json
 from typing import List
-
+from tools import ArrayDescriber
 
 class MaxPriorityQueue():
     def __init__(self, max_capacity:int) -> None:
@@ -9,16 +9,7 @@ class MaxPriorityQueue():
 
 
     def describe(self) -> any:
-        contents = []
-        for value in self.___heap:
-            contents.append({"content": str(value)})
-        
-        graph = {
-            "kind": {"grid": True},
-            "rows": [{"columns": contents}]
-        }
-        jsonValue = json.dumps(graph)
-        return jsonValue
+        return ArrayDescriber.describe(self.___heap)      
 
 
     def printMaxHeap(self) -> None:
@@ -128,6 +119,7 @@ max_pq.insert(4)
 print("size = ", str(max_pq.size()))
 max_pq.printMaxHeap()
 
+print("---------------------")
 
 """ deletion => get max => top down reheapify """
 
@@ -150,4 +142,6 @@ print("max deleted = ", str(max_pq2_deletion.deleteMax()))
 max_pq2_deletion.printMaxHeap()
 print("max deleted = ", str(max_pq2_deletion.deleteMax()))
 max_pq2_deletion.printMaxHeap()
+
+print(max_pq2_deletion.describe())
 

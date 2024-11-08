@@ -100,7 +100,6 @@ binarySearchTree.insert(3)
 binarySearchTree.insert(5)
 binarySearchTree.insert(7)
 
-
 is_bst_valid = binarySearchTree.validate()
 
 
