@@ -3,9 +3,9 @@
 
 import json
 
-def describe(heap) -> any:
+def describe(array_input: list[any]) -> any:
     contents = []
-    for value in heap:
+    for value in array_input:
         contents.append({"content": str(value)})
     
     graph = {
