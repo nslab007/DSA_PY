@@ -13,7 +13,7 @@ import ArrayDescriber
 
 
 def selection_sort(input_arr: list[int]) -> list[int]:
-    for i in range(0, len(input_arr)): # should by len(input_arr) - 1 but python range is not returning the last item
+    for i in range(0, len(input_arr) - 1): # should by len(input_arr) - 1 but python range is not returning the last item
         min = input_arr[i] # should not use it in order to use less memory 
         min_index = i
         for j in range(i + 1, len(input_arr)): # skip the last - 2 item as at last it will be sorted
