@@ -9,6 +9,7 @@ sys.path.append(dossier_parent)
 import ArrayDescriber
 """ Importation for debug visualizer """
 
+
 def merge_two_sorted_arrays(arr1: list[int], arr2: list[int]) -> list[int]:
     n = len(arr1)
     m = len(arr2)
@@ -43,8 +44,6 @@ def merge_two_sorted_arrays(arr1: list[int], arr2: list[int]) -> list[int]:
         k += 1
     
     return result
-
-
 
 
 arr1 = [1, 2, 5, 7, 11, 20]
