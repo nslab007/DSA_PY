@@ -44,11 +44,9 @@ def ___partition_hoare(arr: list[int], left: int, right: int) -> int:
         # those two next lines are very important, => move next after swap
         i += 1
         j -= 1
+              
 
-    
-            
-
-ef ___quick_sort_hoare(arr: list[int], left: int,  right: int):
+def ___quick_sort_hoare(arr: list[int], left: int,  right: int):
     if left < right:
         partition_index = ___partition_hoare(arr, left,  right)
         print(arr)
