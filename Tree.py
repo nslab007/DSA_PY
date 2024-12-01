@@ -66,7 +66,7 @@ class BinaryTree():
         out_text = ""
         queue.offer(self.___root)
         while not queue.is_empty():
-            current = queue.dequeue()
+            current = queue.pull()
             out_text += " " + str(current.value)
             if current.left is not None:
                 queue.offer(current.left)

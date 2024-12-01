@@ -9,7 +9,7 @@ queue.offer(3)
 
 queue.print_()
 
-un = queue.dequeue()
+un = queue.pull()
 print(str(un))
 queue.print_()
 

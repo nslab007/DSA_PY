@@ -16,8 +16,8 @@ from LinkListNode import LinkedListNode
 class Graph:
     def __init__(self, nodes: int) -> None:
         self.___adjacent_list = [LinkedListNode[int](value=None) for _ in range(nodes)]
-        for node in self.___adjacent_list:
-            node = LinkedListNode[int]
+        # for node in self.___adjacent_list:
+        #     node = LinkedListNode[int]
 
 
     # without direction  between vertices, 
@@ -30,10 +30,37 @@ class Graph:
 
 
     def print(self):
-        for r in self.___adjacent_list:
-            print(r.next.next.value)
+        i = 0
+        for head_of_list in self.___adjacent_list:
+            out_text = "[" + str(i) + "] = "
+            temp = head_of_list
+            while temp is not None:
+                temp_value = ""
+                if temp.value is not None:
+                    temp_value = temp.value
+                out_text += " -> " + str(temp_value)
+                temp = temp.next
+            print (out_text)
+            i += 1
+
+
+    def get_connections(self, entry_point: int) -> LinkedListNode[int]:
+        if entry_point < 0 or entry_point > len(self.___adjacent_list) - 1:
+            raise OverflowError("Index ot out found of the Adjacency List")
         
+        return self.___adjacent_list[entry_point]
     
+    def get_flatten_connections(self, entry_point: int) -> LinkedListNode[int]:
+        if entry_point < 0 or entry_point > len(self.___adjacent_list) - 1:
+            raise OverflowError("Index ot out found of the Adjacency List")
+        
+        out_array_flatten = []
+        asked_connections = self.___adjacent_list[entry_point]
+        temp = asked_connections
+        while temp is not None:
+            out_array_flatten.append(temp.value)
+            temp = temp.next
+        return out_array_flatten
 
 
 
@@ -42,10 +69,22 @@ class Graph:
 
 Test section
 
-"""
 
+0 - 1
+|   |
+3 - 2
+
+"""
+os.system("clear")
 graph = Graph(4)
+
+graph.print()
+print()
+
 graph.add_edge_undirected(0, 1)
+graph.print()
+print()
+
 graph.add_edge_undirected(1, 2)
 graph.add_edge_undirected(2, 3)
 graph.add_edge_undirected(3, 0)
@@ -53,4 +92,7 @@ graph.add_edge_undirected(3, 0)
 
 
 graph.print()
+
+
+print ("-----end of lib testing------")
 

@@ -14,6 +14,7 @@ class MyQueue(Generic[T]):
     def is_empty(self) -> bool:
         return self.__count == 0
 
+
     def offer(self, value: T) -> None:
         new_node = LinkedListNode(value)
         if self.is_empty():
@@ -24,7 +25,8 @@ class MyQueue(Generic[T]):
             self.___rear = new_node
         self.__count += 1
 
-    def dequeue(self) -> T:
+
+    def pull(self) -> T:
         if self.is_empty():
             return None
         else:
@@ -35,6 +37,7 @@ class MyQueue(Generic[T]):
             node_to_return.next = None
             self.__count -= 1
             return node_to_return.value
+
 
     def print_(self):
         current = self.___head
