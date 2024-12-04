@@ -15,6 +15,10 @@ from LinkListNode import LinkedListNode
 
 class Graph:
     def __init__(self, nodes: int) -> None:
+        """
+        Use the implementation of LinkedList as LinkedListNode is just a node of it
+        And the first item will always be null => solution : implement Linked List
+        """
         self.___adjacent_list = [LinkedListNode[int](value=None) for _ in range(nodes)]
         # for node in self.___adjacent_list:
         #     node = LinkedListNode[int]
@@ -51,11 +55,13 @@ class Graph:
         return self.___adjacent_list[entry_point]
     
     def get_flatten_connections(self, entry_point: int) -> LinkedListNode[int]:
+        if entry_point is None:
+            return []
         if entry_point < 0 or entry_point > len(self.___adjacent_list) - 1:
             raise OverflowError("Index ot out found of the Adjacency List")
         
         out_array_flatten = []
-        asked_connections = self.___adjacent_list[entry_point]
+        asked_connections = self.___adjacent_list[entry_point] # get the right linked list from the list of linked list
         temp = asked_connections
         while temp is not None:
             out_array_flatten.append(temp.value)

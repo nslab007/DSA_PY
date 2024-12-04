@@ -81,10 +81,29 @@ def dfs(graph: Graph, entry_point: int, vertices_count: int) -> None:
     print("DFS ", out_text)
 
 
+""" this recursive implementation of mine is bad """
+def dfs_recursive(graph: Graph, entry_point: int, vertices_count: int) -> None:
+    visited = [False for _ in range(0, vertices_count)]
+    out_text = ___dfs_recursive(graph=graph, entry_point=entry_point, vertices_count=vertices_count, visited=visited)
+    print("DFS recursive : ", out_text)
 
+def ___dfs_recursive(graph: Graph, entry_point: int, vertices_count: int, visited: list[bool]) -> str:
+    if visited[entry_point] == True:
+        return ""
+    
+    out_text = str(entry_point) + " "
+    visited[entry_point] = True        
 
+    linked_vertices = graph.get_flatten_connections(entry_point=entry_point)
+    for l in linked_vertices:
+        if l is None or visited[l] == True:
+            continue
+        
+        l_inner = ___dfs_recursive(graph=graph, entry_point=l, vertices_count=vertices_count, visited=visited)
 
+        out_text += l_inner + " "
 
+    return out_text
 
 
 """
@@ -113,4 +132,6 @@ bfs(graph=graph, entry_point=0, vertices_count=5)
         
 
 dfs(graph=graph, entry_point=0, vertices_count=5)
+
+dfs_recursive(graph=graph, entry_point=0, vertices_count=5)
 
