@@ -30,11 +30,11 @@ class Solution:
         mid_position = min + mid
         if target == nums[mid_position]:
             return mid_position
-        if segment_length == 1:
+        if segment_length == 1: # if there's only one element left in the array, eg: [2]
             if target < nums[mid_position]:
-                return min
+                return # if target is smaller than current minimum, so the insertion should be at the current min position
             else:
-                return min + 1
+                return min + 1 # if target is greater than current minimum, so the insertion should be just after the min position
         elif target < nums[mid_position]:
             return self.binary_search_or_insert(nums, min, mid_position - 1, target)
         else:
