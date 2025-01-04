@@ -35,13 +35,8 @@ class Solution(object):
         # if min equal max, so if min^2 is less than the target so it is the result, or its min + 1
         # or if theres only one value between min and max
         # this is the core of the solution
-        min_squared = min_ * min_
-        if min_squared == x:
-            return min_
-        elif min_squared < x:
-            return min_
-        else:
-            return min_ + 1
+        return min_
+
         
 
     
@@ -54,13 +49,7 @@ class Solution(object):
         # or if theres only one value between min and max
         # this is the core of the solution
         if max_ - min_ <= 1: 
-            min_squared = min_ * min_
-            if min_squared == x:
-                return min_
-            elif min_squared < x:
-                return min_
-            else:
-                return min_ + 1
+            return min_
 
         if x == mid_square:
             return mid
