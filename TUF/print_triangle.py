@@ -344,7 +344,59 @@ def symmetry_central(n: int):
 
 
 
-symmetry_central(3)
+#symmetry_central(3)
 
+
+
+
+
+"""
+n = 5
+*****
+*   *
+*   *
+*   *
+*****
+
+
+n =8
+********
+*      *
+*      *
+*      *
+*      *
+*      *
+*      *
+********
+"""
+def getStarPattern(n: int) -> None:
+    s = ""
+    for _ in range(0, n):
+        s += "*"
+    print(s)
+    
+    if n == 1:
+        return
+    if n > 2:
+        s = "*"
+        for _ in range (1, n - 1): # horizontally
+            s += " "
+        s += "*"
+            
+        for _ in range(1, n - 1): # vertically
+            print(s)
+
+    s = ""
+    for _ in range(0, n):
+        s += "*"
+    print(s)
+
+    pass
+
+
+
+
+
+getStarPattern(5)
 
 
