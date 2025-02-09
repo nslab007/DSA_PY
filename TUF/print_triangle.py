@@ -25,7 +25,7 @@ def nTriangle(n:int) ->None:
 
 
 
-def triangle(n:int) ->None:    
+def triangle(n:int) ->None:
     for i in range(0, n):
         s = ""
         for j in range(0, i + 1):
@@ -108,7 +108,7 @@ def nStarDiamond(n: int) -> None:
         for j in range(0, n - i - 1):
             s += "-"
         print(s)
-    
+
     k = n * 2 - 1
     for i in range(0, n):
         s = ""
@@ -137,7 +137,7 @@ def nStarTriangle_vertical(n: int) -> None:
         for j in range(0, n - i):
             s += "*"
         print(s)
-    
+
 
 
 #nStarTriangle_vertical(3)
@@ -169,7 +169,7 @@ def numberCrown(n: int) -> None:
             s += "-+"
         for j in range(i + 1, 0, -1): # reverse loop
             s += str(j) + " "
-        
+
         print(s)
     pass
 
@@ -216,7 +216,7 @@ def alphaRamp(n: int) -> None:
         s = ""
         curr = chr(ascii_start) + " "
         for _ in range(0, i + 1):
-            s += curr 
+            s += curr
         print(s)
         ascii_start += 1
 
@@ -238,7 +238,7 @@ def alphaHill(n: int):
             s += chr(ascii_A + j) + "+"
         for j in range(i - 1, -1, -1):
             s += chr(ascii_A + j) + "+"
-        
+
         print(s)
 
 
@@ -266,12 +266,12 @@ def alphaTriangle(n: int):
 
 """
 n = 3
-* * * * * * 
-* *     * * 
-*         * 
-*         * 
-* *     * * 
-* * * * * * 
+* * * * * *
+* *     * *
+*         *
+*         *
+* *     * *
+* * * * * *
 
 """
 
@@ -287,7 +287,7 @@ def symmetry(n: int):
             s += "* "
         print(s)
 
-    
+
     for  i in range (0, n):
         s = ""
         for _ in range(0, i + 1):
@@ -295,9 +295,9 @@ def symmetry(n: int):
         for _ in range(0, 2 * (n - (i + 1))):
             s += "- "
         for _ in range(0, i + 1):
-            s += "* " 
+            s += "* "
         print(s)
-        
+
     pass
 
 
@@ -334,11 +334,11 @@ def symmetry_central(n: int):
         for _ in range(0, i * 2):
             s += "- "
         for _ in range(0, n - i):
-            s += "* " 
+            s += "* "
 
         print(s)
 
-    
+
     pass
 
 
@@ -374,7 +374,7 @@ def getStarPattern(n: int) -> None:
     for _ in range(0, n):
         s += "*"
     print(s)
-    
+
     if n == 1:
         return
     if n > 2:
@@ -382,7 +382,7 @@ def getStarPattern(n: int) -> None:
         for _ in range (1, n - 1): # horizontally
             s += " "
         s += "*"
-            
+
         for _ in range(1, n - 1): # vertically
             print(s)
 
@@ -397,6 +397,61 @@ def getStarPattern(n: int) -> None:
 
 
 
-getStarPattern(5)
+#getStarPattern(5)
 
 
+
+
+"""
+n = 3
+
+33333
+32223
+32123
+32223
+33333
+
+
+
+n = 5
+555555555
+544444445
+543333345
+543222325
+543212345
+543222325
+543333345
+544444445
+555555555
+
+"""
+def getNumberPattern(n: int) -> None:
+    for i in range(0, n):
+        s = ""
+        n_plus_one = n + 1
+        for j in range(n, n - i - 1, -1):
+            s += str(j)
+        for j in range(i + 1, n):
+            s += str(n - i)
+        for j in range(1, n - i):
+            s += str(n - i)
+        for j in range(n - i + 1, n + 1):
+            s += str(j)
+        print(s)
+
+    for i in range(1, n):
+        s = ""
+        for j in range(0, n - i):
+            s += str(n - j)
+        for j in range(n - i, n):
+            s += str(i + 1)
+        for j in range(1, i):
+            s += str(i + 1)
+        for j in range(i, n):
+            s += str(j + 1)
+        print(s)
+    pass
+
+
+
+getNumberPattern(4)
